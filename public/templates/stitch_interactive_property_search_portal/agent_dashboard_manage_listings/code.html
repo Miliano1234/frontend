@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Dashboard | EstateElite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0d1c2e",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container": "#e6eeff",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#818486",
+                    "surface-variant": "#d5e3fc",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "primary-fixed": "#dae2fd",
+                    "surface": "#f8f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-highest": "#d5e3fc",
+                    "primary": "#000000",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#131b2e",
+                    "on-secondary-container": "#00714d",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#6ffbbe",
+                    "tertiary-container": "#191c1e",
+                    "outline": "#76777d",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-tint": "#565e74",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#191c1e",
+                    "inverse-surface": "#233144",
+                    "on-background": "#0d1c2e",
+                    "outline-variant": "#c6c6cd",
+                    "on-primary-fixed": "#131b2e",
+                    "background": "#f8f9ff",
+                    "secondary": "#006c49",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#ccdbf3",
+                    "on-primary-container": "#7c839b",
+                    "inverse-on-surface": "#eaf1ff",
+                    "inverse-primary": "#bec6e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "48px",
+                    "section-gap": "80px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "headline-lg": ["Manrope"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- Top Navigation -->
+<header class="bg-surface-bright dark:bg-on-surface shadow-sm sticky top-0 z-50 h-20 flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-surface-bright">EstateElite</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 font-label-md text-label-md" href="#">Properties</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 font-label-md text-label-md" href="#">Map Explorer</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200 font-label-md text-label-md" href="#">Agents</a>
+<a class="text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 font-bold font-label-md text-label-md" href="#">Dashboard</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search listings..." type="text"/>
+</div>
+<button class="bg-primary-container text-surface-bright px-6 py-2 rounded-lg font-label-md hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                Add Property
+            </button>
+<img alt="User profile" class="w-10 h-10 rounded-full border-2 border-secondary-container object-cover" data-alt="A professional business portrait of a confident real estate agent in a high-end corporate setting. The lighting is sophisticated and bright, using soft-key studio lights to create a premium feel. The background is a blurred modern office with glass walls and minimalist furniture, reflecting a clean light-mode aesthetic with deep navy and emerald green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE3dRuvbDSYqeDPaj6UrvFDsTdaLD-YIq7PefJ2chhV0JVhGoHD2AqfEY-ss2nG0Phj3sQV6ok3MoR48t4BDEBzsrOx_DX0Z0lDCz-hxVfmLuERgBFdLMwxdW-92SfgS2TasszXHBuJLSb_G13zXHGkeVtyblRNKV5Dl2b0vFWLhxdq7O3a0wvPiyf6OLWGlbuclsywLdq_ZAwNLqAK1bf6XA-0dxQ4PfuSjLnvAhRcHUwqKkZiyv2JkcBAtSWX3nHpDzQZ5LJ-W4"/>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-base space-y-gutter">
+<!-- Welcome Header -->
+<section class="mt-8 flex flex-col md:flex-row justify-between items-end gap-4">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Agent Performance Dashboard</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Welcome back, James. Here's what's happening with your portfolio today.</p>
+</div>
+<div class="flex gap-2 bg-surface-container-low p-1 rounded-lg">
+<button class="px-4 py-2 rounded-md bg-surface-bright shadow-sm font-label-sm text-secondary">Today</button>
+<button class="px-4 py-2 rounded-md font-label-sm text-on-surface-variant hover:bg-surface-variant transition-all">Weekly</button>
+<button class="px-4 py-2 rounded-md font-label-sm text-on-surface-variant hover:bg-surface-variant transition-all">Monthly</button>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary bg-secondary-container/20 p-2 rounded-lg mb-4" data-icon="home">home</span>
+<p class="text-on-surface-variant font-label-sm">Active Listings</p>
+<h3 class="font-headline-lg text-headline-lg mt-1">24</h3>
+</div>
+<div class="mt-4 flex items-center text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="trending_up">trending_up</span>
+<span>+2 this month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary bg-primary-fixed/20 p-2 rounded-lg mb-4" data-icon="visibility">visibility</span>
+<p class="text-on-surface-variant font-label-sm">Total Views</p>
+<h3 class="font-headline-lg text-headline-lg mt-1">12,482</h3>
+</div>
+<div class="mt-4 flex items-center text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="trending_up">trending_up</span>
+<span>+12.5% increase</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-on-secondary-container bg-secondary-container p-2 rounded-lg mb-4" data-icon="contact_mail">contact_mail</span>
+<p class="text-on-surface-variant font-label-sm">New Leads</p>
+<h3 class="font-headline-lg text-headline-lg mt-1">156</h3>
+</div>
+<div class="mt-4 flex items-center text-error font-label-sm">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="pending">pending</span>
+<span>12 need response</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-on-surface bg-surface-variant p-2 rounded-lg mb-4" data-icon="account_balance_wallet">account_balance_wallet</span>
+<p class="text-on-surface-variant font-label-sm">Gross Commission</p>
+<h3 class="font-headline-lg text-headline-lg mt-1">$42,500</h3>
+</div>
+<div class="mt-4 flex items-center text-secondary font-label-sm">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="check_circle">check_circle</span>
+<span>Q3 target reached</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Listings Management -->
+<section class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md">My Listings</h2>
+<button class="text-secondary font-label-md flex items-center hover:underline">
+                        View all listings
+                        <span class="material-symbols-outlined text-[18px] ml-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Property</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Price</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Status</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded bg-surface-variant flex-shrink-0 relative overflow-hidden">
+<img alt="Property" class="object-cover w-full h-full" data-alt="A luxurious modern villa at sunset, featuring clean architectural lines, large glass windows, and warm interior lighting. The exterior is a mix of white stucco and natural wood. The landscaping is pristine with a small reflecting pool. The image captures a serene, high-end residential atmosphere with premium lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmJhM4j0b_YEGzh4L6KHYM8Wlnuofjg1Xp1GfDtMgNuC4V_al97efv0XeCZ-RFhegUUc5AXr6WKG5QGzzLYsCg8_zQB1OWV-8G_96ts_KAraQ_loeB01ZNMMDSj8EeT15fhkQGdFpoifgqccmHJWQ8uuziOVXlseybOwy_G67tFk_SBTdur-ARHIUBwi_pVYSsbQEB-4gHK5T1dSUgvt5Ox4jWjz0GIQhHzVXG7tMI7qNyCwuZqhkvl7YK4EmGOqGWwnGv6nJhBCI"/>
+</div>
+<div>
+<p class="font-label-md">Skyline Penthouse</p>
+<p class="text-body-sm text-on-surface-variant">Downtown, NY</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-label-md text-on-surface">$1,250,000</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-bold">Active</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full text-outline transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full text-outline transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded bg-surface-variant flex-shrink-0 relative overflow-hidden">
+<img alt="Property" class="object-cover w-full h-full" data-alt="A stunning contemporary beach house during the golden hour, with expansive glass walls and a wraparound terrace. The structure is minimalist and airy, set against a backdrop of a calm ocean. The lighting is soft and golden, highlighting the premium finishes and coastal modern aesthetic of the property." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdbdpkGUjg1v_y59MC9ecfk0jfT6IDwtzja7-12JAh-B4ZQU70jev6i_TWr2IeCLnyVt2_Ccg2qJhf0GfDXLX6O3APl1JMLWd3vmVbbELhwwSFjX8X94yk6DJCMJxp76WxYraPCw_cncAL6zr_DwbJ0yPz1giTZcqyUul5eKrzfiIB19CUtyntG95vcMMUvjCtD7zR90VvlswPqddxsgk2Zo4GAKZc2mHT7mwftV2seuFSZon1DeDA5seMInEewzh2rkBY55UdBhs"/>
+</div>
+<div>
+<p class="font-label-md">Oceanfront Villa</p>
+<p class="text-body-sm text-on-surface-variant">Malibu, CA</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-label-md text-on-surface">$4,800,000</td>
+<td class="px-6 py-4">
+<span class="bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-bold">Pending</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full text-outline transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full text-outline transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-12 rounded bg-surface-variant flex-shrink-0 relative overflow-hidden">
+<img alt="Property" class="object-cover w-full h-full" data-alt="An elegant, large brick estate home surrounded by lush green lawns and manicured gardens. The architectural style is timeless traditional-modern blend. High-key daylight illuminates the property, emphasizing stability and prestige. The atmosphere is sophisticated, quiet, and representative of luxury real estate quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ephrjJf_oO9yz9gIBiWRhAyQ5yQCW11LUAs5tUNUgBWD1LZLUiCRpdCrCczbfuwCwcl9V8UZhM3_-DOcbiwh5Ek5I6-qvb7x04iwoaB5RROrE5wAI34MqLGi74k-QZ4k7moWFNoeoAuqAZHKIGLWIzJdVkg18u3i5eS2O1U3Uv6kIGZOBuvxsrzbJeCkR3btAVnkecvSWfSa1V8l84qIppduE4uS0uMAy_UmUAMK9He8AjKpfi_dC4-gXSAv6Mlif_hlREcEnmQ"/>
+</div>
+<div>
+<p class="font-label-md">Green Valley Estate</p>
+<p class="text-body-sm text-on-surface-variant">Austin, TX</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-label-md text-on-surface">$890,000</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-bold">Active</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full text-outline transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full text-outline transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Lead Management -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md">Recent Inquiries</h2>
+<span class="bg-error text-on-error px-2 py-0.5 rounded text-label-sm">3 New</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 space-y-4 border border-outline-variant shadow-sm">
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant hover:border-secondary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md">Sarah Jenkins</p>
+<span class="text-label-sm text-on-surface-variant">10m ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2 italic">"Hi, I'm interested in viewing the Skyline Penthouse this Saturday. Is 2 PM available?"</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-secondary text-on-secondary py-2 rounded-md text-label-sm font-bold hover:opacity-90 transition-all">Reply</button>
+<button class="px-3 py-2 border border-outline-variant rounded-md hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant hover:border-secondary transition-all cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md">Michael Chen</p>
+<span class="text-label-sm text-on-surface-variant">2h ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">"What are the HOA fees for the Oceanfront Villa in Malibu?"</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-secondary text-on-secondary py-2 rounded-md text-label-sm font-bold hover:opacity-90 transition-all">Reply</button>
+<button class="px-3 py-2 border border-outline-variant rounded-md hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant hover:border-secondary transition-all cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-2">
+<p class="font-label-md">Elena Rodriguez</p>
+<span class="text-label-sm text-on-surface-variant">5h ago</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">"Can you send more floor plans for the Austin estate?"</p>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 bg-secondary text-on-secondary py-2 rounded-md text-label-sm font-bold hover:opacity-90 transition-all">Reply</button>
+<button class="px-3 py-2 border border-outline-variant rounded-md hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Add Property Section (Bento Multi-step Form) -->
+<section class="mt-section-gap">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline-lg text-headline-lg">Add New Property</h2>
+<div class="flex gap-2">
+<span class="w-8 h-2 rounded-full bg-secondary"></span>
+<span class="w-8 h-2 rounded-full bg-surface-variant"></span>
+<span class="w-8 h-2 rounded-full bg-surface-variant"></span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-8 bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant shadow-sm space-y-gutter">
+<div>
+<h3 class="font-headline-md text-headline-md mb-6">Basics &amp; Information</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-sm text-on-surface-variant">Property Title</label>
+<input class="w-full border-outline-variant focus:border-secondary focus:ring-secondary rounded-lg px-4 py-3" placeholder="e.g. Modern Minimalist Loft" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-on-surface-variant">Listing Type</label>
+<select class="w-full border-outline-variant focus:border-secondary focus:ring-secondary rounded-lg px-4 py-3">
+<option>For Sale</option>
+<option>For Rent</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-on-surface-variant">Price ($)</label>
+<input class="w-full border-outline-variant focus:border-secondary focus:ring-secondary rounded-lg px-4 py-3" placeholder="Enter amount" type="number"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-on-surface-variant">Property Category</label>
+<select class="w-full border-outline-variant focus:border-secondary focus:ring-secondary rounded-lg px-4 py-3">
+<option>Residential</option>
+<option>Commercial</option>
+<option>Industrial</option>
+<option>Land</option>
+</select>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="font-label-sm text-on-surface-variant">Description</label>
+<textarea class="w-full border-outline-variant focus:border-secondary focus:ring-secondary rounded-lg px-4 py-3" placeholder="Describe the property details, unique selling points..." rows="4"></textarea>
+</div>
+</div>
+</div>
+<div class="pt-base border-t border-outline-variant">
+<h3 class="font-headline-md text-headline-md mb-6">Features &amp; Amenities</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-label-sm">Swimming Pool</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-label-sm">Gym/Fitness</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-label-sm">Smart Home</span>
+</label>
+<label class="flex items-center gap-3 p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-variant transition-all">
+<input class="rounded border-outline-variant text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-label-sm">Garage (2 Cars)</span>
+</label>
+</div>
+</div>
+<div class="flex justify-end gap-4 pt-base border-t border-outline-variant">
+<button class="px-6 py-3 border border-outline-variant rounded-lg font-label-md hover:bg-surface-variant transition-all">Save Draft</button>
+<button class="px-8 py-3 bg-secondary text-on-secondary rounded-lg font-label-md hover:opacity-90 transition-all">Next Step: Photos</button>
+</div>
+</div>
+<!-- Guidance / Contextual Card -->
+<div class="md:col-span-4 space-y-gutter">
+<div class="bg-primary-container text-surface-bright p-8 rounded-2xl shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-secondary-fixed mb-4 text-[40px]" data-icon="lightbulb">lightbulb</span>
+<h3 class="font-headline-md text-headline-md mb-4">Listing Excellence</h3>
+<p class="text-body-sm text-on-primary-container leading-relaxed mb-6">High-quality descriptions can increase lead conversion by up to 40%. Be specific about local neighborhood highlights and recent renovations.</p>
+<ul class="space-y-3 text-label-sm text-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary" data-icon="check_circle">check_circle</span> Minimum 10 photos recommended</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary" data-icon="check_circle">check_circle</span> Accurate GPS coordinates needed</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary" data-icon="check_circle">check_circle</span> Include distance to transit</li>
+</ul>
+</div>
+<div class="absolute -right-10 -bottom-10 w-48 h-48 bg-secondary/10 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-surface-container-high p-8 rounded-2xl border border-outline-variant shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-4">Location Preview</h3>
+<div class="aspect-square rounded-xl bg-surface-variant overflow-hidden relative border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A stylized, clean map view of a high-end urban residential neighborhood in Austin, Texas. The map features minimalist design with soft slate and emerald green color coding for parks and streets. Modern markers indicate property locations. The lighting is digital and crisp, reflecting a high-tech real estate platform interface." data-location="Austin, Texas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPDHod6aQBX34oZI4P7LLKl0kLwsKF5uxYiq-I30AfX1cnr-Dne9fW8zwz1adUVWCEn12E9tvujgxUXvJq2PsE7Pcs1SG8neSyQ3JCDcyEBFvE00CnF3y-no-R_idYY8PWw-QhgNqP09W9phrIG-j0UcmyL2jxWtuQc1bnyu7QnBWoH0ZiV1hz-FzetpHsZUm5Dw7hP1S_Yw1MMCr69UlXyKIyQGswBXqqelfa5KF9JT1_DhV3-1ETaaq8RUmfTgQRG7Hu5r5QusA"/>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[48px]" data-icon="location_on">location_on</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-4 text-center">Interactive map markers will be generated once the address is validated.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-primary-container border-t border-outline-variant dark:border-outline mt-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-start w-full px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="mb-10 md:mb-0">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface dark:text-surface-bright block mb-4">EstateElite</span>
+<p class="text-on-surface-variant dark:text-surface-variant max-w-xs font-body-sm">Providing institutional-grade real estate solutions and premium portfolio management for modern agents.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="space-y-4">
+<p class="font-label-md text-on-surface dark:text-surface-bright">Resources</p>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant dark:text-surface-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed transition-all" href="#">Market Reports</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed transition-all" href="#">Property Management</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<p class="font-label-md text-on-surface dark:text-surface-bright">Legal</p>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant dark:text-surface-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed transition-all" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed transition-all" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<p class="font-label-md text-on-surface dark:text-surface-bright">Support</p>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant dark:text-surface-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed transition-all" href="#">Contact Us</a></li>
+<li><a class="text-on-surface-variant dark:text-surface-variant text-body-sm hover:text-secondary dark:hover:text-secondary-fixed transition-all" href="#">Agent Help Desk</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="w-full px-margin-desktop py-8 border-t border-outline-variant/30 max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-on-surface-variant dark:text-surface-variant text-body-sm">© 2024 EstateElite. Professional Real Estate Excellence.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-all" data-icon="language">language</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-all" data-icon="share">share</span>
+</div>
+</div>
+</footer>
+</body></html>

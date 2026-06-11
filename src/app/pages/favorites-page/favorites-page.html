@@ -1,0 +1,31 @@
+<main class="page-shell favorites-page">
+  <section class="panel">
+    <span class="eyebrow">Favorites</span>
+    <h1>Saved listings</h1>
+    <p>Your stored properties are loaded from the authenticated favorites endpoint.</p>
+  </section>
+
+  @if (errorMessage) {
+    <div class="feedback-banner is-error">{{ errorMessage }}</div>
+  }
+
+  @if (isLoading) {
+    <div class="empty-state panel">Loading favorites...</div>
+  } @else if (!houses.length) {
+    <div class="empty-state panel">No favorites saved yet. Save one from a property detail page.</div>
+  } @else {
+    <section class="favorites-grid">
+      @for (house of houses; track house.id) {
+        <article class="panel favorite-card">
+          <img [src]="coverFor(house)" [alt]="house.title" />
+          <div>
+            <h2>{{ house.title }}</h2>
+            <p>{{ house.city }} @if (house.neighborhood) { · {{ house.neighborhood }} }</p>
+            <strong>{{ house.price | number:'1.0-0' }} FCFA</strong>
+            <a [routerLink]="['/properties', house.id]">Open details</a>
+          </div>
+        </article>
+      }
+    </section>
+  }
+</main>

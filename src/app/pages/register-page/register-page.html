@@ -1,0 +1,88 @@
+<main class="auth-page page-shell">
+  <section class="auth-card panel">
+    <div class="auth-copy">
+      <span class="eyebrow">Create account</span>
+      <h1>Register as a client or an agent</h1>
+      <p>
+        Registration directly signs the user in so the next
+        screen is usable without extra steps.
+      </p>
+    </div>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="split-grid">
+        <label>
+          <span>Username</span>
+          <input formControlName="username" placeholder="ngaska" />
+          <small *ngIf="form.controls.username.touched && form.controls.username.invalid">
+            Username is required.
+          </small>
+        </label>
+
+        <label>
+          <span>Role</span>
+          <select formControlName="role">
+            <option value="client">Client</option>
+            <option value="agent">Agent</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="split-grid">
+        <label>
+          <span>First name</span>
+          <input formControlName="first_name" placeholder="Cedric" />
+        </label>
+
+        <label>
+          <span>Last name</span>
+          <input formControlName="last_name" placeholder="Ngaska" />
+        </label>
+      </div>
+
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+        <small *ngIf="form.controls.email.touched && form.controls.email.invalid">
+          A valid email address is required.
+        </small>
+      </label>
+
+      <label>
+        <span>Phone</span>
+        <input formControlName="phone" placeholder="+237..." />
+      </label>
+
+      <div class="split-grid">
+        <label>
+          <span>Password</span>
+          <input type="password" formControlName="password" placeholder="At least 8 characters" />
+          <small *ngIf="form.controls.password.touched && form.controls.password.invalid">
+            Password must be at least 8 characters.
+          </small>
+        </label>
+
+        <label>
+          <span>Confirm password</span>
+          <input type="password" formControlName="password2" placeholder="Repeat password" />
+          <small *ngIf="form.controls.password2.touched && form.controls.password2.invalid">
+            Confirm your password.
+          </small>
+        </label>
+      </div>
+
+      <div *ngIf="errorMessage" class="feedback-banner is-error">
+        {{ errorMessage }}
+      </div>
+
+      <button class="primary-action" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+      </button>
+
+      <p class="auth-switch">
+        Already registered?
+        <a routerLink="/login">Sign in</a>
+      </p>
+    </form>
+  </section>
+</main>

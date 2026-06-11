@@ -1,0 +1,39 @@
+<main class="auth-page page-shell">
+  <section class="auth-card panel">
+    <div class="auth-copy">
+      <span class="eyebrow">Welcome back</span>
+      <h1>Sign in to save listings and manage property leads</h1>
+    </div>
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label>
+        <span>Email</span>
+        <input type="email" formControlName="email" placeholder="name@example.com" />
+        <small *ngIf="form.controls.email.touched && form.controls.email.invalid">
+          A valid email address is required.
+        </small>
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Your password" />
+        <small *ngIf="form.controls.password.touched && form.controls.password.invalid">
+          Password is required.
+        </small>
+      </label>
+
+      <div *ngIf="errorMessage" class="feedback-banner is-error">
+        {{ errorMessage }}
+      </div>
+
+      <button class="primary-action" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Signing in...' : 'Login' }}
+      </button>
+
+      <p class="auth-switch">
+        Need an account?
+        <a routerLink="/register">Create one</a>
+      </p>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,195 @@
+<main class="page-shell dashboard-page">
+  <section class="panel dashboard-hero">
+    <div>
+      <span class="eyebrow">Agent dashboard</span>
+      <h1>Manage listings and incoming buyer conversations</h1>
+      
+    </div>
+
+    <div class="hero-stats">
+      <article>
+        <strong>{{ myListings.length }}</strong>
+        <span>Active managed listings</span>
+      </article>
+      <article>
+        <strong>{{ inbox.length }}</strong>
+        <span>Inbox conversations</span>
+      </article>
+    </div>
+  </section>
+
+  <div *ngIf="errorMessage" class="feedback-banner is-error">{{ errorMessage }}</div>
+
+  <div *ngIf="successMessage" class="feedback-banner is-success">{{ successMessage }}</div>
+
+  <section class="dashboard-layout">
+    <article class="panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Create listing</span>
+          <h2>Publish a new property</h2>
+        </div>
+      </div>
+
+      <form class="listing-form" [formGroup]="listingForm" (ngSubmit)="createListing()" novalidate>
+        <label class="full-span">
+          <span>Title</span>
+          <input formControlName="title" placeholder="Akwa Skyline Residence" />
+          <small *ngIf="listingForm.controls.title.touched && listingForm.controls.title.invalid">
+            Title is required.
+          </small>
+        </label>
+
+        <label class="full-span">
+          <span>Description</span>
+          <textarea formControlName="description" rows="5" placeholder="Describe the property, its setting, and its key value."></textarea>
+          <small *ngIf="listingForm.controls.description.touched && listingForm.controls.description.invalid">
+            Description is required and must be at least 24 characters.
+          </small>
+        </label>
+
+        <label>
+          <span>Price</span>
+          <input formControlName="price" type="number" min="0" />
+          <small *ngIf="listingForm.controls.price.touched && listingForm.controls.price.invalid">
+            Price is required.
+          </small>
+        </label>
+
+        <label>
+          <span>City</span>
+          <input formControlName="city" placeholder="Douala" />
+          <small *ngIf="listingForm.controls.city.touched && listingForm.controls.city.invalid">
+            City is required.
+          </small>
+        </label>
+
+        <label>
+          <span>Neighborhood</span>
+          <input formControlName="neighborhood" placeholder="Akwa" />
+        </label>
+
+        <label>
+          <span>Status</span>
+          <select formControlName="status">
+            <option value="sale">For sale</option>
+            <option value="rent">For rent</option>
+            <option value="sold">Sold</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Bedrooms</span>
+          <input formControlName="bedrooms" type="number" min="1" />
+        </label>
+
+        <label>
+          <span>Bathrooms</span>
+          <input formControlName="bathrooms" type="number" min="1" />
+        </label>
+
+        <label>
+          <span>Area (m²)</span>
+          <input formControlName="area_sqm" type="number" min="1" step="0.01" />
+        </label>
+
+        <label>
+          <span>Latitude</span>
+          <input formControlName="latitude" type="number" step="0.0001" />
+        </label>
+
+        <label>
+          <span>Longitude</span>
+          <input formControlName="longitude" type="number" step="0.0001" />
+        </label>
+
+        <label class="full-span">
+          <span>Images</span>
+          <input type="file" multiple accept="image/*" (change)="onFilesSelected($event)" />
+          <small *ngIf="selectedFiles.length">{{ selectedFiles.length }} file(s) selected</small>
+        </label>
+
+        <button class="primary-action full-span" type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Publishing...' : 'Publish listing' }}
+        </button>
+      </form>
+    </article>
+
+    <article class="panel inbox-card">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Inbox</span>
+          <h2>Recent contact messages</h2>
+        </div>
+      </div>
+
+      @if (isLoading) {
+        <div class="empty-state compact">Loading dashboard...</div>
+      } @else if (!inbox.length) {
+        <div class="empty-state compact">No inquiries yet.</div>
+      } @else {
+        <div class="inbox-list">
+          @for (message of inbox; track message.id) {
+            <article class="inbox-item">
+              <div class="inbox-header">
+                <div class="inbox-topline">
+                  <strong>{{ message.sender_name }}</strong>
+                  <span>{{ message.sent_at | date:'medium' }}</span>
+                </div>
+                <button
+                  class="icon-button destructive-button"
+                  type="button"
+                  (click)="deleteMessage(message)"
+                  aria-label="Delete message"
+                  title="Delete message"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M9 3.75h6a1.5 1.5 0 0 1 1.5 1.5V6h3a.75.75 0 0 1 0 1.5h-1.05l-.64 10.28A2.25 2.25 0 0 1 15.56 20H8.44a2.25 2.25 0 0 1-2.25-2.22L5.55 7.5H4.5a.75.75 0 0 1 0-1.5h3v-.75A1.5 1.5 0 0 1 9 3.75Zm6 2.25V5.25h-6V6h6Zm-7.31 1.5.63 10.19a.75.75 0 0 0 .75.74h7.12a.75.75 0 0 0 .75-.74l.63-10.19H7.69Zm2.56 2.25c.41 0 .75.34.75.75v4.5a.75.75 0 0 1-1.5 0v-4.5c0-.41.34-.75.75-.75Zm3.5 0c.41 0 .75.34.75.75v4.5a.75.75 0 0 1-1.5 0v-4.5c0-.41.34-.75.75-.75Z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <p class="inbox-house">{{ message.house_title }}</p>
+              @if (message.sender_phone) {
+                <p class="inbox-contact">
+                  Client phone:
+                  <a [href]="'tel:' + message.sender_phone">{{ message.sender_phone }}</a>
+                </p>
+              } @else {
+                <p class="inbox-contact">Client phone: Not provided</p>
+              }
+              <blockquote>{{ message.message }}</blockquote>
+            </article>
+          }
+        </div>
+      }
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Managed listings</span>
+        <h2>Your current portfolio</h2>
+      </div>
+    </div>
+
+    @if (!myListings.length) {
+      <div class="empty-state compact">No listings published yet.</div>
+    } @else {
+      <div class="dashboard-grid">
+        @for (house of myListings; track house.id) {
+          <article class="dashboard-listing">
+            <img [src]="coverFor(house)" [alt]="house.title" />
+            <div>
+              <h3>{{ house.title }}</h3>
+              <p>{{ house.city }} · {{ house.price | number:'1.0-0' }} FCFA</p>
+            </div>
+            <button class="secondary-action" type="button" (click)="deleteListing(house)">Delete</button>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

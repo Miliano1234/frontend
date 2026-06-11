@@ -1,0 +1,39 @@
+<header class="nav-shell">
+  <div class="brand-block">
+    <a class="brand-link" routerLink="/">
+      <span class="brand-mark">E</span>
+      <span>
+        <strong>EstateElite</strong>
+        <small>Search and localization</small>
+      </span>
+    </a>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Properties</a>
+    <a routerLink="/map" routerLinkActive="is-active">Map Explorer</a>
+
+    <ng-container *ngIf="auth.isAuthenticated()">
+      <a routerLink="/favorites" routerLinkActive="is-active">Favorites</a>
+    </ng-container>
+
+    <ng-container *ngIf="auth.isAgent()">
+      <a routerLink="/dashboard" routerLinkActive="is-active">Dashboard</a>
+    </ng-container>
+  </nav>
+
+  <div class="nav-actions">
+    <ng-container *ngIf ="auth.currentUser() as user; else guestActions">
+      <div class="identity-chip">
+        <span>{{ user.first_name || user.username }}</span>
+        <small>{{ user.role }}</small>
+      </div>
+      <button class="ghost-button" type="button" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <ng-template #guestActions>
+      <a class="ghost-link" routerLink="/login">Login</a>
+      <a class="solid-link" routerLink="/register">Create account</a>
+    </ng-template>
+  </div>
+</header>

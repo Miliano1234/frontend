@@ -1,0 +1,178 @@
+<main class="page-shell home-page">
+  <section class="hero-panel panel">
+    <div class="hero-copy">
+      <span class="eyebrow">Real estate platform</span>
+      <h1>Search, compare, and localize homes nearby.</h1>
+      <p>
+        Browse live listings, filter by city and budget, jump into the map explorer, and hand off
+        qualified leads to the agent dashboard without leaving the app.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-action" routerLink="/map">Open map explorer</a>
+        <button class="secondary-action" type="button" (click)="openFavorites()">
+          Save properties
+        </button>
+      </div>
+
+      <div class="hero-metrics">
+        <article>
+          <strong>{{ totalCount }}</strong>
+          <span>Listings indexed</span>
+        </article>
+        <article>
+          <strong>GPS</strong>
+          <span>Nearby search ready</span>
+        </article>
+        <article>
+          <strong>JWT</strong>
+          <span>Secure client flow</span>
+        </article>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img [src]="cityExplorerImage" alt="City explorer illustration" />
+      <div class="hero-overlay">
+        <span>Search the inventory</span>
+        <strong>Douala, Yaounde, or other...</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-panel panel">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Filters</span>
+        <h2>Find a property without fighting the UI</h2>
+      </div>
+      <p>Every filter maps directly: search, city, neighborhood, bedrooms, and budget.</p>
+    </div>
+
+    <form class="filter-grid" [formGroup]="filtersForm" (ngSubmit)="applyFilters()">
+      <label>
+        <span>Keyword</span>
+        <input formControlName="search" placeholder="Penthouse, villa, waterfront..." />
+      </label>
+
+      <label>
+        <span>City</span>
+        <input formControlName="city" placeholder="Douala" />
+      </label>
+
+      <label>
+        <span>Neighborhood</span>
+        <input formControlName="neighborhood" placeholder="Akwa" />
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select formControlName="status">
+          <option value="">Any status</option>
+          <option value="sale">For sale</option>
+          <option value="rent">For rent</option>
+          <option value="sold">Sold</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Bedrooms</span>
+        <input formControlName="bedrooms" type="number" min="1" placeholder="3" />
+      </label>
+
+      <label>
+        <span>Max budget</span>
+        <input formControlName="priceMax" type="number" min="0" placeholder="500000" />
+      </label>
+
+      <div class="filter-actions">
+        <button class="primary-action" type="submit">Apply filters</button>
+        <button class="secondary-action" type="button" (click)="resetFilters()">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  @if (featuredHouses.length) {
+    <section class="featured-grid">
+      @for (house of featuredHouses; track house.id) {
+        <article class="featured-card panel">
+          <img [src]="coverFor(house)" [alt]="house.title" />
+          <div class="featured-copy">
+            <span class="status-pill" [class.is-rent]="house.status === 'rent'">
+              {{ house.status === 'sale' ? 'For sale' : house.status === 'rent' ? 'For rent' : 'Sold' }}
+            </span>
+            <h3>{{ house.title }}</h3>
+            <p>{{ house.city }} @if (house.neighborhood) { · {{ house.neighborhood }} }</p>
+            <strong>{{ house.price | number:'1.0-0' }} FCFA</strong>
+            <a [routerLink]="['/properties', house.id]">View property</a>
+          </div>
+        </article>
+      }
+    </section>
+  }
+
+  <section class="listing-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Inventory</span>
+        <h2>Active property feed</h2>
+      </div>
+      <p>{{ totalCount }} result{{ totalCount === 1 ? '' : 's' }} available from the search.</p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="feedback-banner is-error">{{ errorMessage }}</div>
+    }
+
+    @if (isLoading) {
+      <div class="empty-state panel">Loading properties...</div>
+    } @else if (!houses.length) {
+      <div class="empty-state panel">No listings match the current filters yet.</div>
+    } @else {
+      <div class="listing-grid">
+        @for (house of houses; track house.id) {
+          <article class="property-card panel">
+            <a class="property-media" [routerLink]="['/properties', house.id]">
+              <img [src]="coverFor(house)" [alt]="house.title" />
+            </a>
+
+            <div class="property-copy">
+              <div class="card-topline">
+                <span class="status-pill" [class.is-rent]="house.status === 'rent'">
+                  {{ house.status === 'sale' ? 'For sale' : house.status === 'rent' ? 'For rent' : 'Sold' }}
+                </span>
+                <span>{{ house.city }}</span>
+              </div>
+
+              <h3>
+                <a [routerLink]="['/properties', house.id]">{{ house.title }}</a>
+              </h3>
+              <p>{{ house.description }}</p>
+
+              <div class="property-meta">
+                <span>{{ house.bedrooms }} beds</span>
+                <span>{{ house.bathrooms }} baths</span>
+                <span>{{ house.area_sqm }} m²</span>
+              </div>
+
+              <div class="property-footer">
+                <strong>{{ house.price | number:'1.0-0' }} FCFA</strong>
+                <a [routerLink]="['/properties', house.id]">Details</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="pager">
+        <button class="secondary-action" type="button" [disabled]="!hasPrevious" (click)="goToPage('previous')">
+          Previous
+        </button>
+        <span>Page {{ activePage }}</span>
+        <button class="secondary-action" type="button" [disabled]="!hasNext" (click)="goToPage('next')">
+          Next
+        </button>
+      </div>
+    }
+  </section>
+</main>

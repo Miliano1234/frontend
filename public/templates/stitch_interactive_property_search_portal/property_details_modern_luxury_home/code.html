@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EstateElite | Property Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#0d1c2e",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container": "#e6eeff",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#818486",
+                    "surface-variant": "#d5e3fc",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "primary-fixed": "#dae2fd",
+                    "surface": "#f8f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-highest": "#d5e3fc",
+                    "primary": "#000000",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#131b2e",
+                    "on-secondary-container": "#00714d",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "tertiary": "#000000",
+                    "primary-fixed-dim": "#bec6e0",
+                    "secondary-fixed": "#6ffbbe",
+                    "tertiary-container": "#191c1e",
+                    "outline": "#76777d",
+                    "on-surface-variant": "#45464d",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-tint": "#565e74",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#191c1e",
+                    "inverse-surface": "#233144",
+                    "on-background": "#0d1c2e",
+                    "outline-variant": "#c6c6cd",
+                    "on-primary-fixed": "#131b2e",
+                    "background": "#f8f9ff",
+                    "secondary": "#006c49",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#ccdbf3",
+                    "on-primary-container": "#7c839b",
+                    "inverse-on-surface": "#eaf1ff",
+                    "inverse-primary": "#bec6e0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "margin-desktop": "48px",
+                    "section-gap": "80px"
+            },
+            "fontFamily": {
+                    "headline-md": ["manrope"],
+                    "body-md": ["inter"],
+                    "body-lg": ["inter"],
+                    "label-md": ["inter"],
+                    "headline-xl": ["manrope"],
+                    "headline-lg": ["manrope"],
+                    "body-sm": ["inter"],
+                    "label-sm": ["inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 z-50 w-full bg-surface-bright shadow-sm h-20">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-full">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">EstateElite</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-secondary border-b-2 border-secondary pb-1 font-bold font-label-md text-label-md" href="#">Properties</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 font-label-md text-label-md" href="#">Map Explorer</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 font-label-md text-label-md" href="#">Agents</a>
+<a class="text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200 font-label-md text-label-md" href="#">Dashboard</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container rounded-full transition-colors">search</button>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">Login</button>
+</div>
+</div>
+</header>
+<main class="pt-20">
+<!-- Hero Gallery Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mt-8">
+<div class="grid grid-cols-12 gap-4 h-[600px]">
+<div class="col-span-12 md:col-span-8 h-full rounded-xl overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="A luxurious modern villa exterior at dusk, featuring floor-to-ceiling glass windows, a sleek architectural profile, and warm interior lighting. The setting is a manicured landscape with a pristine swimming pool reflecting the deep twilight sky. The overall aesthetic is high-end corporate minimalism with a palette of cool greys and warm amber glows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxEw139In276N9jS-JPMIFAgFIj1_1jOtRL4odKWO0yJyacf8VqEc90xC00kULj9YaqhFk0uau_5A0saD4nA10cGl82n7ib0SKsniOWR9EXHa2yW_ovvfcIVrPVj7etfGthyom_eetVrzqb4xyNL_uKhE-XuRWylQVraiMGrPE6HieWHzdCS9zph-zcZkODR9yOsjMHhuXrVMne83_Wl3Jli6gr26zKHZM95DFYz9g5JlaJf1WVPzaNN1MfPCAHhPya-cb3Xc3rYg"/>
+<div class="absolute top-6 left-6 flex gap-2">
+<span class="bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md text-label-md">FOR SALE</span>
+<span class="bg-on-surface text-surface-bright px-4 py-1 rounded-full font-label-md text-label-md">PREMIUM</span>
+</div>
+</div>
+<div class="hidden md:grid col-span-4 grid-rows-2 gap-4 h-full">
+<div class="rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A spacious and elegant living room interior showcasing minimalist design principles. High ceilings, a large marble fireplace, and bespoke furniture in neutral tones create a sophisticated atmosphere. Large windows invite natural light, highlighting the refined textures of the hardwood flooring and soft textiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg9Q_GB051lBR4aL--kaOGQijsElHyI7QdT1DLkm3G7c5yJT42X5aNJPA7eT7deElqiOff14i6SA8aB6W0mkCdfqMAexWW6zkzQRtAJXa7sh2JHfd8bHPnImzBT0Cx5o7TdbPVpzjiYnUFgrJFl1Fa6WodSyBfeEMpmnD_bB7uXbFNZVT5r-UnNcyk3Nd3L4tHq1D1mszOaPeRly2V7vbgBjhgd7Nf8JO_anjQZvnQPA_19YUfxbbmx86iCf5UH3Sbl1MqOQdWBug"/>
+</div>
+<div class="rounded-xl overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="An ultra-modern designer kitchen featuring matte black cabinetry, a large central island with a quartz countertop, and integrated state-of-the-art appliances. The lighting is subtle and recessed, creating a clean and professional environment suitable for a luxury residence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlACZfDQXv-p_9X_wyRXRZB1sauwPJjvleBUlhP3_hatyjWZBAY-zZ0LGn7s3DuNqXGQbrthzDHYB61sEaMkdMmb85zwcMO0oo1fsBz6QsChyuz4sjWelpxO_xs8JIdSbB16gsSJ94cGaHEUYO-zsStjqJg9zoSxPWQlXceuAQRegUQ5utoUFrT1rmDCY6wsyzURhsOSPfYPZQ2Ynf5Rl-j3FdE7RuGxXVcPUcRIkNwNeVW86LdKt6U1GhVgydJ-jmaOMYY0z3tZc"/>
+<button class="absolute inset-0 bg-black/40 flex items-center justify-center text-surface-bright font-label-md text-label-md hover:bg-black/50 transition-colors">
+<span class="material-symbols-outlined mr-2">grid_view</span>
+                            VIEW ALL 24 PHOTOS
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Shell -->
+<section class="max-w-container-max mx-auto px-margin-desktop mt-12 grid grid-cols-12 gap-gutter pb-section-gap">
+<!-- Left Column: Details -->
+<div class="col-span-12 lg:col-span-8">
+<!-- Header Info -->
+<div class="mb-8 border-b border-outline-variant pb-8">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">The Emerald Estate</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+                                4522 Oakwood Dr, Beverly Hills, CA 90210
+                            </p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-secondary tracking-widest mb-1 uppercase">Asking Price</p>
+<p class="font-headline-xl text-headline-xl text-secondary">$8,450,000</p>
+</div>
+</div>
+<!-- Key Specs Bento -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">bed</span>
+<p class="font-headline-md text-headline-md text-on-surface">6</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Bedrooms</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">bathtub</span>
+<p class="font-headline-md text-headline-md text-on-surface">8</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Bathrooms</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">square_foot</span>
+<p class="font-headline-md text-headline-md text-on-surface">12,400</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sq Ft</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary mb-2" style="font-variation-settings: 'FILL' 1;">home</span>
+<p class="font-headline-md text-headline-md text-on-surface">Modern</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Property Type</p>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-6">Property Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                        Experience unparalleled luxury in this contemporary masterpiece situated in the heart of Beverly Hills. The Emerald Estate represents the pinnacle of modern architectural design, seamlessly blending indoor and outdoor living with its expansive glass walls and cantilevered balconies. 
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                        Every detail has been meticulously curated, from the chef's grade kitchen with premium Italian cabinetry to the private home cinema and wellness center. The master suite offers panoramic views of the city skyline, featuring a spa-inspired bathroom and a boutique-style walk-in closet.
+                    </p>
+</div>
+<!-- Features List -->
+<div class="mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-6">Interior Features</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Smart Home Automation</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Private Home Cinema</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Wine Cellar (1,200 bottles)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Radiant Floor Heating</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Triple-Height Atrium</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Professional Gym &amp; Spa</span>
+</div>
+</div>
+</div>
+<!-- Map Integration -->
+<div class="mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-6">Location</h2>
+<div class="w-full h-[400px] rounded-xl overflow-hidden shadow-sm border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A stylized aerial satellite view of a premium neighborhood in Beverly Hills, showing lush greenery, large private estates with turquoise swimming pools, and winding scenic roads. The map aesthetic is clean and high-contrast, emphasizing the prestigious nature of the geographical location." data-location="Beverly Hills" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB91LVu3OLvzOaqBlSNC5u5Cs6CRFsYf6ep-GIZi7vkCvgJNZumxxm6HmNSVOzEZZnA5FZfsTx6ATSkO1GxJ47ZWY8v5Oi969yt3NjnTh1pHiXD09c9coXtqwX03gZZEpyL0_W6vYq-mkwoKkYPSIA8HLf0wQGFaFiBtuAOMQzO8wvi9RoIK7qm5DMmV9kTBIzasH7e3Y2f6jNCtOKH_g-xDALmnc-Ia38Pvq5uAbo2lybosOTdYg1VhApBa6nbf1ZXaFSWTy91PRo"/>
+</div>
+</div>
+</div>
+<!-- Right Column: Sticky Sidebar -->
+<div class="col-span-12 lg:col-span-4">
+<div class="sticky top-28 space-y-6">
+<!-- Agent Card -->
+<div class="bg-surface p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-4 mb-8">
+<img class="w-16 h-16 rounded-full object-cover" data-alt="A professional headshot of a luxury real estate agent in a tailored navy blue suit. He is standing against a soft-focus background of a modern office. The lighting is flattering and professional, conveying trust, authority, and high-stakes expertise in the premium property market." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4LALVZAAzT1iIG87-atiGC5BFZTJ1aCRJm0i-mT-h3-hSxORCg0CP4njN-2WAnb-LtIYUqSAslUzWUflPRMrV4eU7ycGxSdll1D47hH7yUQWT0gyy5LJkyZDXfnSRVGpznVCVORARMLflbUEAve7i5qOTg6UuvLtBqR9Q_vEZnbqEe9nUqAk3r0DczkizrYwQp61_IqcRi4pnmUtqb7sgf-YHqG7a0FucOZBWW7Gp0Mh-wnMaG2ZFNGQ2YIBwsTVL9pjcwzsscoc"/>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Jonathan Sterling</h3>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Senior Partner</p>
+</div>
+</div>
+<form class="space-y-4">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Full Name</label>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 text-body-md focus:ring-secondary focus:border-secondary transition-all" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Email Address</label>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 text-body-md focus:ring-secondary focus:border-secondary transition-all" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Message</label>
+<textarea class="w-full bg-surface-container-low border-outline-variant rounded-lg p-3 text-body-md focus:ring-secondary focus:border-secondary transition-all" placeholder="I am interested in scheduling a viewing..." rows="4"></textarea>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-4 rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-md" type="submit">
+                                REQUEST TOUR
+                            </button>
+</form>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 border border-secondary text-secondary font-label-md text-label-md py-3 rounded-lg hover:bg-secondary/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">call</span>
+                                CALL AGENT
+                            </button>
+<button class="flex-1 border border-secondary text-secondary font-label-md text-label-md py-3 rounded-lg hover:bg-secondary/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+                                EMAIL
+                            </button>
+</div>
+</div>
+<!-- Market Insights Mini-Card -->
+<div class="bg-primary-container p-6 rounded-xl text-surface-bright">
+<h4 class="font-headline-md text-[20px] mb-4">Market Insight</h4>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-on-primary-container">Est. Monthly Mortgage</span>
+<span class="font-label-md">$42,500/mo</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-on-primary-container">Property Taxes</span>
+<span class="font-label-md">$105,000/yr</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-on-primary-container">Price Sensitivity</span>
+<span class="text-secondary-fixed flex items-center gap-1 font-label-md">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 4.2% YoY
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Similar Properties Section -->
+<section class="bg-surface-container py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Similar Properties</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Exclusive listings in the same neighborhood</p>
+</div>
+<button class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-2">
+                        VIEW ALL LISTINGS <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Property Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-outline-variant group">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern architectural home with sharp geometric lines and a white facade, set against a vibrant blue California sky. The property features a minimalist landscape design with desert plants and a large infinity pool that overlooks the city. High-key lighting emphasizes the clean, bright, and upscale lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARIYxOErOBR3TtnFL0Z_fq84UJsG94S_5lLnzpDTjBCDISvBGQNRBF_FlOHL2XbfHhRM66F_LxdM0dJesFtpfMSDaB7zarpeILCSrrW9Rw4eIHBui6wev5WvdAkhPUTG0l6z-JnB4qz3V55lzSTZoFrJBY664OBKr1G8VpkMuKgBvmI6CKlV88Qcw23eVzkfAiniDqFa1eUchpL4IrUa5dzlDWji6Ewsp8lxQ9cDdAopwzzG5X64L5Bvj1rrpWs_9z2r6hZ0Sq6fo"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-lg font-label-sm text-label-sm">FOR SALE</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">The Quartz Pavilion</h3>
+<p class="font-body-sm text-on-surface-variant mb-4">980 Sunset Blvd, Los Angeles</p>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 4</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bathtub</span> 5</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">square_foot</span> 8,200</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4">
+<span class="font-headline-md text-headline-md text-secondary">$6,200,000</span>
+<button class="material-symbols-outlined p-2 border border-outline-variant rounded-full hover:bg-surface-container transition-colors">favorite</button>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-outline-variant group">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A grand luxury estate with a Mediterranean-modern fusion style. Large arched windows, limestone walls, and a grand circular driveway with a central fountain. The scene is captured during the golden hour, casting a warm, prestigious glow over the entire property. The mood is one of established wealth and timeless elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcFg9fVQg2FBblizw9oq-IHaNQw6f1XfdNkIxPqv03awY3Ol508vF1b4wgul4DGedjssnpJg30XMYdIHrJDsElx6vt2PZoUy3OG7TlHLcIbt3JHdHH6qYwGZ9EpFn_KSuFQMsVIi3QnxL-yTAToBlMEf0Mh8h-eoqgAyk215MTIPeQcb6k65ZU6lT7GDXZI2UiFJQqknit_DiIjATwE3FIIE-dsc6_YyC-FfEYUXCoiKzjMsBp343LxJgxC4M4IXhVTeYGhH_faPw"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-lg font-label-sm text-label-sm">FOR SALE</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Villa Serena</h3>
+<p class="font-body-sm text-on-surface-variant mb-4">120 Canyon Dr, Beverly Hills</p>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 7</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bathtub</span> 9</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">square_foot</span> 15,000</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4">
+<span class="font-headline-md text-headline-md text-secondary">$12,800,000</span>
+<button class="material-symbols-outlined p-2 border border-outline-variant rounded-full hover:bg-surface-container transition-colors">favorite</button>
+</div>
+</div>
+</div>
+<!-- Property Card 3 -->
+<div class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-outline-variant group">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A unique avant-garde residence nestled in a wooded canyon setting. The design utilizes dark steel, wood siding, and cantilevered sections that seem to float among the trees. The interior lights glow warmly through large glass panels, contrasting with the moody, sophisticated dark tones of the exterior materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRUkGJKdOwfLZhAUh3aQs6idx2ZpESzHhiUeDzDBMLj22kDDzgPqGMr0sHTiLwjXiWZ4SxTjFDOLQxjY_xFF3DnYf0C7z1SirGWjaoHFrRtX4IIQWPooLP6PHbuoxguiESaL1Dtp6a9CKR9AVSlEGoLnpcN__FtNxEqL8GR9su__Ysc2a1v3sdqSXqKiDitZ2_9dGRULTrdXKXjGqru7vGODidK5AqAh0yDqWUU1QMaJdq882dc-z5yQnCO9bAG_LSMeiUVOe0STA"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-lg font-label-sm text-label-sm">FOR SALE</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">The Shadow Wing</h3>
+<p class="font-body-sm text-on-surface-variant mb-4">762 Benedict Canyon, LA</p>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-sm text-label-sm mb-6">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 5</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bathtub</span> 6</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">square_foot</span> 9,800</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4">
+<span class="font-headline-md text-headline-md text-secondary">$9,150,000</span>
+<button class="material-symbols-outlined p-2 border border-outline-variant rounded-full hover:bg-surface-container transition-colors">favorite</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container border-t border-outline-variant py-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-start w-full px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-12 md:mb-0 max-w-sm">
+<div class="font-headline-lg text-headline-lg font-bold text-on-surface mb-6">EstateElite</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Connecting discerning clients with the world's most exceptional real estate opportunities. Our expertise in high-end markets ensures a seamless journey from search to acquisition.
+                </p>
+<div class="flex gap-4 mt-8">
+<a class="w-10 h-10 flex items-center justify-center bg-on-surface text-surface-bright rounded-full hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center bg-on-surface text-surface-bright rounded-full hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="space-y-4">
+<p class="font-label-md text-label-md text-on-surface uppercase tracking-widest">Services</p>
+<ul class="space-y-2">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Market Reports</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Property Management</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Concierge Search</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<p class="font-label-md text-label-md text-on-surface uppercase tracking-widest">Company</p>
+<ul class="space-y-2">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Our Story</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Meet the Agents</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<p class="font-label-md text-label-md text-on-surface uppercase tracking-widest">Legal</p>
+<ul class="space-y-2">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Privacy Policy</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary transition-all" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-12 pt-8 border-t border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-left">
+                © 2024 EstateElite. Professional Real Estate Excellence.
+            </p>
+</div>
+</footer>
+</body></html>

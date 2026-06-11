@@ -1,0 +1,117 @@
+<main class="page-shell map-page">
+  <section class="panel explorer-hero">
+    <div>
+      <span class="eyebrow">Map explorer</span>
+      <h1>Spatial browsing without a dead-end mockup</h1>
+      <p>
+         Filter the listings or
+        let the browser send your current location to the API.
+      </p>
+    </div>
+
+    <form class="explorer-controls" [formGroup]="filtersForm" (ngSubmit)="loadInventory()">
+      <label>
+        <span>City</span>
+        <input formControlName="city" placeholder="Douala" />
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select formControlName="status">
+          <option value="">Any status</option>
+          <option value="sale">For sale</option>
+          <option value="rent">For rent</option>
+          <option value="sold">Sold</option>
+        </select>
+      </label>
+
+      <div class="control-actions">
+        <button class="primary-action" type="submit">Refresh map</button>
+        <button class="secondary-action" type="button" (click)="useCurrentLocation()">
+          Use my location
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (errorMessage) {
+    <div class="feedback-banner is-error">{{ errorMessage }}</div>
+  }
+
+  <section class="explorer-layout">
+    <div class="panel map-stage">
+      @if (isLoading) {
+        <div class="map-empty">Loading plotted listings...</div>
+      } @else if (!houses.length) {
+        <div class="map-empty">No properties available for this spatial view yet.</div>
+      } @else {
+        <div class="map-grid">
+          <div class="grid-label north">North</div>
+          <div class="grid-label south">South</div>
+          <div class="grid-label west">West</div>
+          <div class="grid-label east">East</div>
+
+          @for (point of points; track point.house.id) {
+            <button
+              class="map-marker"
+              type="button"
+              [class.is-selected]="selectedHouse?.id === point.house.id"
+              [style.left.%]="point.left"
+              [style.top.%]="point.top"
+              (click)="selectHouse(point.house)"
+            >
+              <span>{{ point.house.price | number:'1.0-0' }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <aside class="panel spotlight-card">
+      @if (selectedHouse; as house) {
+        <img [src]="coverFor(house)" [alt]="house.title" />
+        <div class="spotlight-copy">
+          <span class="eyebrow">Selected listing</span>
+          <h2>{{ house.title }}</h2>
+          <p>{{ house.city }} @if (house.neighborhood) { · {{ house.neighborhood }} }</p>
+          <strong>{{ house.price | number:'1.0-0' }} FCFA</strong>
+          <div class="spotlight-meta">
+            <span>{{ house.bedrooms }} beds</span>
+            <span>{{ house.bathrooms }} baths</span>
+            <span>{{ house.area_sqm }} m²</span>
+          </div>
+          <a class="primary-action" [routerLink]="['/properties', house.id]">Open details</a>
+        </div>
+      } @else {
+        <div class="map-empty">Choose a plotted property to inspect it here.</div>
+      }
+    </aside>
+  </section>
+
+  <section class="panel property-rail">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Inventory rail</span>
+        <h2>{{ houses.length }} plotted properties</h2>
+      </div>
+      @if (userCoords) {
+        <p>Nearby results centered around {{ userCoords.lat | number:'1.2-2' }}, {{ userCoords.lng | number:'1.2-2' }}</p>
+      } @else {
+        <p> listings projected onto a relative location grid.</p>
+      }
+    </div>
+
+    <div class="rail-list">
+      @for (house of houses; track house.id) {
+        <article class="rail-card" [class.is-selected]="selectedHouse?.id === house.id" (click)="selectHouse(house)">
+          <img [src]="coverFor(house)" [alt]="house.title" />
+          <div>
+            <h3>{{ house.title }}</h3>
+            <p>{{ house.city }} · {{ house.price | number:'1.0-0' }} FCFA</p>
+          </div>
+          <a [routerLink]="['/properties', house.id]" (click)="$event.stopPropagation()">Details</a>
+        </article>
+      }
+    </div>
+  </section>
+</main>

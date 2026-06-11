@@ -1,0 +1,50 @@
+1. Introduction
+The REAL ESTATE project is a web-based application designed to facilitate the management, localization, and searching of houses for sale or rent. The system aims to connect house owners or agents with potential buyers or tenants through a modern and interactive digital platform.
+
+2. Project Description
+The application will allow agents or property owners to publish house listings including detailed descriptions, prices, images, and geographical location. Users will be able to search for houses using advanced filters such as price range, location, number of bedrooms, and distance from their current position.
+The system will integrate geolocation technology to display houses on an interactive map, making it easier for users to visualize property locations. The platform backend will be developed using Django, while the frontend will be developed using Angular to create a dynamic, responsive, and modern user interface.
+
+3. Project Objectives
+3.1 General Objective
+To design and implement a secure and efficient web application that simplifies house searching and localization through intelligent filtering and map-based visualization.
+3.2 Specific Objectives
+- Allow agents or owners to publish house listings.
+- Enable users to search houses using multiple criteria.
+- Integrate GPS-based localization for accurate positioning.
+- Provide an interactive map interface.
+- Ensure secure user authentication and data protection.
+
+4. Main Functionalities of the Project
+4.1 User Management
+- User registration and login system.
+- Role management (Administrator, Agent/Owner, Client).
+- Secure authentication and password encryption.
+4.2 House Management
+- Add new house listings.
+- Edit and update house information.
+- Delete house listings.
+- Upload multiple images for each house.
+- Include details such as price, city, bedrooms, status, and GPS coordinates.
+4.3 Advanced Search System
+- Search by keyword.
+- Filter by price range.
+- Filter by city or neighborhood.
+- Filter by number of bedrooms.
+- Search houses within a specific distance radius.
+4.4 Interactive Map Integration
+The system will display houses on an interactive map where users can click on location markers to view property details. The platform may also detect the user's current location to show nearby houses.
+4.5 Favorites and Contact System
+- Users can save houses to a favorites list.
+- Users can contact agents via a contact form.
+- Email notification system for new messages.
+
+5. Technical Requirements
+- Backend: Django Framework
+- Frontend: Angular Framework
+- Database: PostgreSQL or SQLite
+- Map Integration: Google Maps API or OpenStreetMap
+- Deployment: Cloud-based hosting platform
+
+6. Expected Results
+At the end of the project, the REAL ESTATE system should be a fully functional web application capable of managing house listings and providing accurate search and localization features. The system must be secure, user-friendly, responsive, and efficient in handling multiple users simultaneously.

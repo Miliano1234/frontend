@@ -1,0 +1,123 @@
+<main class="page-shell detail-page">
+  <div *ngIf="errorMessage && !house" class="feedback-banner is-error">{{ errorMessage }}</div>
+
+  <div *ngIf="isLoading; else detailContent" class="empty-state panel">Loading property details...</div>
+
+  <ng-template #detailContent>
+    <ng-container *ngIf="house as currentHouse">
+      <section class="detail-hero panel">
+        <div class="detail-gallery">
+          <div class="hero-image">
+            <img [src]="activeImage" [alt]="currentHouse.title" />
+          </div>
+
+          <div class="thumbnail-row">
+            <button
+              *ngFor="let image of gallery"
+              type="button"
+              class="thumbnail"
+              [class.is-active]="image === activeImage"
+              (click)="setActiveImage(image)"
+            >
+              <img [src]="image" [alt]="currentHouse.title" />
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-summary">
+          <span class="eyebrow">Property details</span>
+          <h1>{{ currentHouse.title }}</h1>
+          <p class="location">
+            {{ currentHouse.city }}
+            <ng-container *ngIf="currentHouse.neighborhood"> - {{ currentHouse.neighborhood }}</ng-container>
+          </p>
+
+          <div class="price-row">
+            <strong>{{ currentHouse.price | number:'1.0-0' }} FCFA</strong>
+            <span class="status-pill" [class.is-rent]="currentHouse.status === 'rent'">
+              {{ currentHouse.status === 'sale' ? 'For sale' : currentHouse.status === 'rent' ? 'For rent' : 'Sold' }}
+            </span>
+          </div>
+
+          <p>{{ currentHouse.description }}</p>
+
+          <div class="metric-grid">
+            <article><strong>{{ currentHouse.bedrooms }}</strong><span>Bedrooms</span></article>
+            <article><strong>{{ currentHouse.bathrooms }}</strong><span>Bathrooms</span></article>
+            <article><strong>{{ currentHouse.area_sqm }}</strong><span>Square meters</span></article>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-action" type="button" (click)="toggleFavorite()">Toggle favorite</button>
+            <a class="secondary-action" [href]="mapLink()" target="_blank" rel="noopener">Open location</a>
+          </div>
+
+          <div *ngIf="infoMessage" class="feedback-banner is-success">{{ infoMessage }}</div>
+          <div *ngIf="errorMessage" class="feedback-banner is-error">{{ errorMessage }}</div>
+        </div>
+      </section>
+
+      <section class="detail-layout">
+        <article class="panel info-card">
+          <span class="eyebrow">Overview</span>
+          <h2>Listing profile</h2>
+          <div class="overview-grid">
+            <div><span>City</span><strong>{{ currentHouse.city }}</strong></div>
+            <div><span>Neighborhood</span><strong>{{ currentHouse.neighborhood || 'Not specified' }}</strong></div>
+            <div><span>Latitude</span><strong>{{ currentHouse.latitude | number:'1.4-4' }}</strong></div>
+            <div><span>Longitude</span><strong>{{ currentHouse.longitude | number:'1.4-4' }}</strong></div>
+            <div><span>Owner</span><strong>{{ currentHouse.owner.first_name || currentHouse.owner.username }}</strong></div>
+            <div><span>Owner email</span><strong>{{ currentHouse.owner.email }}</strong></div>
+            <div><span>Owner phone</span><strong>{{ currentHouse.owner.phone || 'Not provided' }}</strong></div>
+          </div>
+        </article>
+
+        <aside class="panel contact-card">
+          <span class="eyebrow">Contact owner</span>
+          <h2>Ask a question or request a visit</h2>
+          <p>Messages are sent through the backend inbox attached to the agent dashboard.</p>
+
+          <div *ngIf="isOwner(); else contactFormTemplate" class="empty-state compact">
+            You are the owner of this listing.
+          </div>
+
+          <ng-template #contactFormTemplate>
+            <form [formGroup]="contactForm" (ngSubmit)="sendMessage()" novalidate>
+              <label>
+                <span>Message</span>
+                <textarea
+                  formControlName="message"
+                  rows="6"
+                  placeholder="Hello, I would like to schedule a visit for this property."
+                ></textarea>
+              </label>
+              <button class="primary-action" type="submit" [disabled]="isSending">
+                {{ isSending ? 'Sending...' : 'Send message' }}
+              </button>
+            </form>
+          </ng-template>
+        </aside>
+      </section>
+
+      <section *ngIf="relatedHouses.length" class="panel related-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">More in {{ currentHouse.city }}</span>
+            <h2>Related listings</h2>
+          </div>
+        </div>
+
+        <div class="related-grid">
+          <article *ngFor="let house of relatedHouses" class="related-card">
+            <img [src]="coverFor(house)" [alt]="house.title" />
+            <div>
+              <h3>{{ house.title }}</h3>
+              <p>{{ house.price | number:'1.0-0' }} FCFA</p>
+              <a [routerLink]="['/properties', house.id]">View property</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </ng-container>
+  </ng-template>
+</main>
