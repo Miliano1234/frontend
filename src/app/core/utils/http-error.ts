@@ -11,7 +11,7 @@ export function readHttpError(error: unknown, fallback: string): string {
     }
 
     if (error.status === 0) {
-      return 'Unable to reach the backend at port 8000. Make sure the Django server is running.';
+      return 'Unable to reach the backend. Make sure the Django server is running.';
     }
 
     if (typeof error.error === 'string' && error.error.trim()) {
